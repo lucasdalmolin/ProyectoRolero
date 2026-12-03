@@ -121,3 +121,6 @@ La creación, edición, guardado y descarga de fichas de personajes pertenece a 
 - Recorrido opcional de cuatro herramientas desde inicio, catálogo independiente y enlaces de continuación.
 - Menú desplegable responsive, sin progreso persistente ni lecciones obligatorias.
 - Test vocacional reservado para el final. Diseño de navegación pendiente de validación visual del usuario.
+
+## Auditoría 01 — Inicio y navegación (2026-12-03)
+Aprobada por el responsable del proyecto e implementada en la rama de desarrollo. Encabezado orientado a principiantes, gratuidad y ausencia de registro explícitas, descripciones centradas en beneficios, tarjetas disponibles completamente enlazadas, recomendación única de inicio, cierre del menú con Escape, desplazamiento al inicio y foco en contenido principal al cambiar de ruta, ampliación de Acerca de. Iconografía definitiva pospuesta. Pendientes: compilación, despliegue, pruebas responsive y con principiantes. Principio transversal: información acotada, interactiva e intuitiva; cada interacción debe aportar valor educativo. Próxima auditoría: Introducción a los juegos de rol.

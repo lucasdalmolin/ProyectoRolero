@@ -1,3 +1,4 @@
+import { StepProgress } from "./StepProgress";
 import { useState } from "react";
 
 export type AdventureChoice = { label: string; next: string; consequence: string };
@@ -12,7 +13,7 @@ export function BranchingAdventure({ adventure }: { adventure: Adventure }) {
     <h2 id="adventure-title" className="mb-3 text-2xl font-semibold">{adventure.title}</h2>
     <p className="mb-5 text-stone-600">{adventure.intro}</p>
     <div aria-live="polite" className="space-y-3">
-      <p className="text-sm font-medium text-stone-500">{adventure.totalSteps ? `Paso ${history.length + 1} de ${adventure.totalSteps}${scene.ending ? " · Desenlace" : ""}` : scene.ending ? "Final de la aventura" : `Decisión ${history.length + 1}`}</p>
+      {adventure.totalSteps ? <StepProgress current={history.length+1} total={adventure.totalSteps} label="Acto"/> : <p className="text-sm font-medium text-stone-500">{scene.ending ? "Final de la aventura" : `Decisión ${history.length + 1}`}</p>}
       <h3 className="text-xl font-semibold">{scene.title}</h3>
       <p className="leading-relaxed text-stone-700">{scene.text}</p>
       {scene.ending && <p className="rounded-lg bg-amber-50 p-4 text-amber-950">{scene.ending}</p>}

@@ -36,7 +36,7 @@ export function DadosPage() {
       <p className="my-3">Sumás +3 de Destreza{competence===0?" sin agregar competencia.":competence===1?" y +2 por competencia.":" y +4 por Pericia, que duplica la competencia."}</p>
       <p className="my-4 text-center text-2xl font-bold">1d20 + {3+2*competence}</p>
       <button className={button} onClick={()=>{change("1d20 + "+(3+2*competence));document.getElementById("calculador")?.scrollIntoView({behavior:"smooth"})}}>Probar en el calculador</button>
-      <p className="mt-4 text-sm text-stone-600">Si el DM pide solamente una prueba de Destreza, normalmente usás +3. La competencia se agrega cuando corresponde a la prueba. Más adelante podrás calcular las bonificaciones de tu personaje en Conceptos y reglas básicas.</p>
+      <p className="mt-4 text-sm text-stone-600">Si el DM pide solamente una prueba de Destreza, normalmente usás +3. La competencia se agrega cuando corresponde a la prueba. Podés calcular las bonificaciones de tu personaje en <Link className="font-medium text-amber-800 underline" to="/herramientas/conceptos-y-reglas">Conceptos y reglas básicas</Link>.</p>
       <details className="mt-4"><summary className="cursor-pointer font-medium">Referencia: tipos de dados</summary><dl className="mt-3 space-y-2">{dice.map(d=><div key={d}><dt className="font-semibold">d{d}</dt><dd className="text-sm text-stone-600">{uses[d]}</dd></div>)}</dl></details>
     </section>
     <section id="calculador" className={panel}><h2 className="mb-3 text-2xl font-semibold">2. Calculador de tiradas</h2><p className="mb-4">Escribí una expresión de un hechizo o arma, o armala con los selectores.</p>

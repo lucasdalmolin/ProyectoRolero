@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { CharacterSimulator, TurnSimulator, WizardSimulator } from "./Simulators";
+import { CharacterExplorer } from "./CharacterExplorer";
+import { TurnSimulator, WizardSimulator } from "./Simulators";
 
 const categories = [
   ["personaje", "Tu personaje"],
@@ -44,8 +45,7 @@ export function RulesPage() {
 
       <section id="personaje" aria-labelledby="personaje-titulo" className={panel} hidden={selected !== "personaje"}>
         <h2 id="personaje-titulo" className={heading}>Tu personaje</h2>
-        <p>Las seis características describen tus capacidades. Cada puntuación da un <strong>modificador</strong>: con Destreza 16, por ejemplo, sumás +3 a las pruebas que usen Destreza.</p>
-        <p>Una <strong>habilidad</strong> indica en qué se aplica una característica. Si tenés competencia en esa habilidad, sumás también tu bonificador de competencia. Con Pericia, lo sumás dos veces.</p>
+        <p>Las características describen tus capacidades. Las habilidades representan formas concretas de aplicarlas.</p>
         <details className="rounded-lg bg-stone-100 p-3">
           <summary className="cursor-pointer font-semibold">Clase, subclase, especie y trasfondo</summary>
           <div className="mt-3 space-y-2 text-sm">
@@ -54,7 +54,7 @@ export function RulesPage() {
             <p><strong>2014 y 2024:</strong> el druida elige su subclase en nivel 2 con las reglas de 2014 y en <a href="https://www.dndbeyond.com/posts/1755-the-2024-circle-of-the-moon-druid-and-changes-to" className={accent}>nivel 3 con las de 2024</a>.</p>
           </div>
         </details>
-        <CharacterSimulator />
+        <CharacterExplorer />
       </section>
 
       <section id="tiradas" aria-labelledby="tiradas-titulo" className={panel} hidden={selected !== "tiradas"}>

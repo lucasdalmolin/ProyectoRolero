@@ -115,3 +115,9 @@ La creación, edición, guardado y descarga de fichas de personajes pertenece a 
 - Referencia de dados desplegable; añadir ejemplo de ataque y daño, incluidos críticos. Mantener ventaja/desventaja sin probabilidades.
 - Reservar calculador completo de características y competencias para Conceptos y reglas básicas, con lógica reutilizable.
 - Cambios implementados; pendiente de validación.
+
+## 2026-12-03 — Consolidación de navegación
+- Conceptos y reglas básicas: simuladores validados por el usuario.
+- Recorrido opcional de cuatro herramientas desde inicio, catálogo independiente y enlaces de continuación.
+- Menú desplegable responsive, sin progreso persistente ni lecciones obligatorias.
+- Test vocacional reservado para el final. Diseño de navegación pendiente de validación visual del usuario.

@@ -1,3 +1,4 @@
+import { StepProgress } from "../../components/ui/StepProgress";
 import { useState } from "react";
 import { Link } from "react-router";
 import { scenes, sessionSections } from "./content";
@@ -12,8 +13,7 @@ export function PartidaPage() {
     <p className="mb-6 text-stone-600">Descubrí cómo los jugadores y el DM construyen una historia juntos. Observá una misma partida desde ambos lados de la mesa.</p>
     <section aria-labelledby="simulation-title" className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
       <h2 id="simulation-title" className="text-2xl font-semibold">Una misma partida, dos perspectivas</h2>
-      <p className="mt-3 text-sm text-stone-600">Escena {index + 1} de {scenes.length}</p>
-      <progress className="mb-4 h-2 w-full accent-amber-800" value={index + 1} max={scenes.length} aria-label="Progreso de la simulación"/>
+      <StepProgress current={index+1} total={scenes.length} label="Escena"/>
       <div aria-live="polite">
         <h3 className="mb-3 text-xl font-semibold">{scene.title}</h3>
         <div className="rounded-lg bg-stone-100 p-4"><p className="mb-2 text-xs font-semibold uppercase text-stone-600">Lo que sucede en la mesa</p><p>{scene.dialogue}</p></div>

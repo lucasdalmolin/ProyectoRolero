@@ -124,3 +124,6 @@ La creación, edición, guardado y descarga de fichas de personajes pertenece a 
 
 ## Auditoría 01 — Inicio y navegación (2026-12-03)
 Aprobada por el responsable del proyecto e implementada en la rama de desarrollo. Encabezado orientado a principiantes, gratuidad y ausencia de registro explícitas, descripciones centradas en beneficios, tarjetas disponibles completamente enlazadas, recomendación única de inicio, cierre del menú con Escape, desplazamiento al inicio y foco en contenido principal al cambiar de ruta, ampliación de Acerca de. Iconografía definitiva pospuesta. Pendientes: compilación, despliegue, pruebas responsive y con principiantes. Principio transversal: información acotada, interactiva e intuitiva; cada interacción debe aportar valor educativo. Próxima auditoría: Introducción a los juegos de rol.
+
+## Auditoría 02 — Introducción al rol
+Aprobada e implementada: textos breves revisados, DM colaborativo, acceso sin materiales especiales, enlace contextual a dados, libertad de acción explícita, consecuencia inmediata, corrección de llave sin uso, alternativa de avanzar rápido y cierre educativo. Se conserva la estructura de cinco acordeones y tres decisiones. Equilibrio narrativo, compilación, despliegue y pruebas con principiantes pendientes de validación.

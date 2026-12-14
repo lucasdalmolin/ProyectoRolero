@@ -127,3 +127,6 @@ Aprobada por el responsable del proyecto e implementada en la rama de desarrollo
 
 ## Auditoría 02 — Introducción al rol
 Aprobada e implementada: textos breves revisados, DM colaborativo, acceso sin materiales especiales, enlace contextual a dados, libertad de acción explícita, consecuencia inmediata, corrección de llave sin uso, alternativa de avanzar rápido y cierre educativo. Se conserva la estructura de cinco acordeones y tres decisiones. Equilibrio narrativo, compilación, despliegue y pruebas con principiantes pendientes de validación.
+
+## Auditoría 03 — Cómo funciona una partida (2026-12-14)
+Cambios aprobados e implementados: diálogos separados, perspectivas simplificadas, ejemplo 14+3 contra dificultad 15, eliminación de instrucciones repetidas, revisión de momentos de partida y enlace contextual a dados. Pendiente validar ruta, compilación, despliegue y pruebas con principiantes.

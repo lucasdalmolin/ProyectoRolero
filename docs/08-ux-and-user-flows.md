@@ -130,3 +130,6 @@ Aprobada e implementada: textos breves revisados, DM colaborativo, acceso sin ma
 
 ## Auditoría 03 — Cómo funciona una partida (2026-12-14)
 Cambios aprobados e implementados: diálogos separados, perspectivas simplificadas, ejemplo 14+3 contra dificultad 15, eliminación de instrucciones repetidas, revisión de momentos de partida y enlace contextual a dados. Pendiente validar ruta, compilación, despliegue y pruebas con principiantes.
+
+## Auditoría 04 — Guía de dados (2026-12-15)
+Ocho cambios aprobados e implementados: acordeones independientes con primera sección abierta, primera tirada simplificada, iconos esquemáticos, competencia binaria sin Pericia, ataque y daño en etapas, contexto de ventaja/desventaja, calculador al final con apertura contextual y referencia a características corregida. Se mantienen las reglas 2014 y las capacidades del calculador. Pendiente verificar compilación, despliegue, navegación y pruebas móviles.

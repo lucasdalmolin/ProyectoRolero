@@ -2,7 +2,7 @@ import type { Adventure } from "../../components/ui/BranchingAdventure";
 
 export const towerAdventure: Adventure = {
   title: "La puerta de la vieja torre",
-  intro: "Una aldea necesita recuperar una medicina guardada en una torre. Elegí qué hace tu personaje y descubrí cómo una decisión cambia las siguientes.",
+  intro: "Una aldea necesita recuperar una medicina guardada en una torre. Probá interpretar a un aventurero. Elegí entre las acciones de este ejemplo; en una partida real podés proponer tus propias ideas.",
   start: "door",
   totalSteps: 4,
   scenes: {
@@ -10,9 +10,9 @@ export const towerAdventure: Adventure = {
       { label: "Golpear y presentarme", next: "friendly", consequence: "El guardia te recibe sin sospechas." },
       { label: "Forzar la puerta", next: "alert", consequence: "El ruido alerta al guardia." }
     ] },
-    friendly: { title: "Un guardia preocupado", text: "El guardia te abre. Te cuenta que perdió la llave del depósito y que su compañero está herido. ¿Cómo respondés?", choices: [
+    friendly: { title: "Un guardia preocupado", text: "El guardia te abre. Te cuenta que el depósito está desordenado y que su compañero está herido. ¿Cómo respondés?", choices: [
       { label: "Ayudar al compañero herido", next: "helped", consequence: "El guardia confía en vos y te presta una linterna." },
-      { label: "Pedir indicaciones e ir al depósito", next: "alone", consequence: "Te indica el camino, pero seguís sin ayuda." }
+      { label: "Pedir indicaciones y buscar la medicina cuanto antes", next: "alone", consequence: "Ahorrás tiempo y llegás al depósito sin ayuda." }
     ] },
     alert: { title: "Un guardia en alerta", text: "El guardia te encuentra junto a la puerta dañada. Te exige una explicación. ¿Qué hacés?", choices: [
       { label: "Disculparme y explicar la urgencia", next: "watched", consequence: "Acepta escucharte, pero decide acompañarte." },
@@ -30,7 +30,7 @@ export const towerAdventure: Adventure = {
       { label: "Buscar una fuente de luz antes de avanzar", next: "safe", consequence: "Tomarte un momento permite detectar el obstáculo." },
       { label: "Avanzar directamente hacia la medicina", next: "delay", consequence: "Tropezás con una cuerda y las cajas bloquean el paso." }
     ] },
-    safe: { title: "La medicina vuelve a la aldea", text: "Recuperás la medicina y regresás a tiempo.", ending: "Las decisiones anteriores cambiaron los recursos y las personas disponibles. Distintos caminos pueden llegar al mismo resultado." },
-    delay: { title: "Un regreso más difícil", text: "Conseguís recuperar la medicina después de despejar el paso, pero volvés más tarde de lo previsto.", ending: "Una decisión pequeña puede generar dificultades posteriores. En una partida real, la historia continuaría a partir de esas consecuencias." }
+    safe: { title: "La medicina vuelve a la aldea", text: "Recuperás la medicina y regresás a tiempo.", ending: "Tus decisiones cambiaron los recursos y la ayuda disponible. Distintos caminos pueden llegar al mismo resultado." },
+    delay: { title: "Un regreso más difícil", text: "Conseguís recuperar la medicina después de despejar el paso, pero volvés más tarde de lo previsto.", ending: "Tus decisiones tuvieron consecuencias, pero la historia no termina por equivocarte. En una partida real podría continuar desde acá." }
   }
 };

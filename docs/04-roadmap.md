@@ -20,3 +20,10 @@ El roadmap es incremental. Las etapas no equivalen a fechas comprometidas. El or
 5. Integración, pruebas y publicación.
 
 Un prototipo temprano del motor del test podría reducir riesgo sin alterar el alcance aprobado.
+
+## 2026-12-03 — Plan de consolidación
+- Pulido funcional: inicio sin catálogo duplicado ni eslogan anterior, menú hamburguesa de ancho completo (implementado, pendiente de validación), indicador reutilizable de pasos, reorganización pedagógica de dados y revisión del simulador de personaje.
+- Revisión de contenido educativo.
+- Identidad visual: marca, tipografía, paleta, iconografía, ilustraciones y componentes.
+- Consolidación técnica: accesibilidad, rendimiento, pruebas, responsive, SEO y licencias.
+- Línea paralela de diseño del test vocacional con colaboración psicopedagógica: perfiles de las 12 clases, preguntas, ponderaciones y validación. Integración al final, sin bloquear el resto. Plan propuesto pendiente de confirmación.

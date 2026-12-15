@@ -115,3 +115,21 @@ La creación, edición, guardado y descarga de fichas de personajes pertenece a 
 - Referencia de dados desplegable; añadir ejemplo de ataque y daño, incluidos críticos. Mantener ventaja/desventaja sin probabilidades.
 - Reservar calculador completo de características y competencias para Conceptos y reglas básicas, con lógica reutilizable.
 - Cambios implementados; pendiente de validación.
+
+## 2026-12-03 — Consolidación de navegación
+- Conceptos y reglas básicas: simuladores validados por el usuario.
+- Recorrido opcional de cuatro herramientas desde inicio, catálogo independiente y enlaces de continuación.
+- Menú desplegable responsive, sin progreso persistente ni lecciones obligatorias.
+- Test vocacional reservado para el final. Diseño de navegación pendiente de validación visual del usuario.
+
+## Auditoría 01 — Inicio y navegación (2026-12-03)
+Aprobada por el responsable del proyecto e implementada en la rama de desarrollo. Encabezado orientado a principiantes, gratuidad y ausencia de registro explícitas, descripciones centradas en beneficios, tarjetas disponibles completamente enlazadas, recomendación única de inicio, cierre del menú con Escape, desplazamiento al inicio y foco en contenido principal al cambiar de ruta, ampliación de Acerca de. Iconografía definitiva pospuesta. Pendientes: compilación, despliegue, pruebas responsive y con principiantes. Principio transversal: información acotada, interactiva e intuitiva; cada interacción debe aportar valor educativo. Próxima auditoría: Introducción a los juegos de rol.
+
+## Auditoría 02 — Introducción al rol
+Aprobada e implementada: textos breves revisados, DM colaborativo, acceso sin materiales especiales, enlace contextual a dados, libertad de acción explícita, consecuencia inmediata, corrección de llave sin uso, alternativa de avanzar rápido y cierre educativo. Se conserva la estructura de cinco acordeones y tres decisiones. Equilibrio narrativo, compilación, despliegue y pruebas con principiantes pendientes de validación.
+
+## Auditoría 03 — Cómo funciona una partida (2026-12-14)
+Cambios aprobados e implementados: diálogos separados, perspectivas simplificadas, ejemplo 14+3 contra dificultad 15, eliminación de instrucciones repetidas, revisión de momentos de partida y enlace contextual a dados. Pendiente validar ruta, compilación, despliegue y pruebas con principiantes.
+
+## Auditoría 04 — Guía de dados (2026-12-15)
+Ocho cambios aprobados e implementados: acordeones independientes con primera sección abierta, primera tirada simplificada, iconos esquemáticos, competencia binaria sin Pericia, ataque y daño en etapas, contexto de ventaja/desventaja, calculador al final con apertura contextual y referencia a características corregida. Se mantienen las reglas 2014 y las capacidades del calculador. Pendiente verificar compilación, despliegue, navegación y pruebas móviles.

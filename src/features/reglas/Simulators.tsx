@@ -84,7 +84,7 @@ const baseTurn = { movement: 30, actionUsed: false, bonusUsed: false, reactionUs
 export function TurnSimulator() {
   const [turn, setTurn] = useState(baseTurn);
   const [turnNumber, setTurnNumber] = useState(1);
-  const [hasCunningAction, setHasCunningAction] = useState(false);
+  const [enemyLeaves, setEnemyLeaves] = useState(false);
 
   function move(distance: number) {
     setTurn(current => current.movement < distance ? current : { ...current, movement: current.movement - distance });
@@ -92,44 +92,49 @@ export function TurnSimulator() {
 
   function nextTurn() {
     setTurn(baseTurn);
+    setEnemyLeaves(false);
     setTurnNumber(current => current + 1);
   }
 
   return (
     <div className={box}>
       <h3 className="text-lg font-bold">Simulá tu turno</h3>
-      <p className="text-sm">Tu personaje tiene una velocidad de 30 pies. Podés repartir ese movimiento antes y después de actuar.</p>
-      <p aria-live="polite" className="rounded-lg bg-white p-3 font-semibold">Turno {turnNumber} · Movimiento restante: {turn.movement} de 30 pies</p>
+      <p className="text-sm">Sos un pícaro de nivel 2 con una velocidad de 30 pies. Podés repartir ese movimiento antes y después de actuar.</p>
+      <div aria-live="polite" className="rounded-lg bg-white p-3">
+        <p className="font-semibold">Turno {turnNumber}</p>
+        <p className="mt-1 text-sm">Movimiento restante: {turn.movement} de 30 pies</p>
+        <div aria-hidden="true" className="mt-2 grid grid-cols-6 gap-1">
+          {Array.from({ length: 6 }, (_, i) => <span key={i} className={"h-2 rounded-full " + (i < turn.movement / 5 ? "bg-amber-800" : "bg-stone-200")} />)}
+        </div>
+      </div>
       <div className="flex flex-wrap gap-2">
         <button type="button" className={button} disabled={turn.movement < 5} onClick={() => move(5)}>Mover 5 pies</button>
         <button type="button" className={button} disabled={turn.movement < 10} onClick={() => move(10)}>Mover 10 pies</button>
       </div>
       <div className="space-y-2 border-t border-amber-200 pt-3">
         <h4 className="font-semibold">Acción</h4>
-        <p className="text-sm">Podés atacar, ayudar a alguien o usar otra acción que tengas disponible.</p>
+        <p className="text-sm">Por ejemplo, atacar con tu arma.</p>
         <button type="button" className={button} disabled={turn.actionUsed} onClick={() => setTurn(current => ({ ...current, actionUsed: true }))}>
           {turn.actionUsed ? "Acción usada" : "Atacar (usar acción)"}
         </button>
       </div>
       <div className="space-y-2 border-t border-amber-200 pt-3">
         <h4 className="font-semibold">Acción adicional</h4>
-        <p className="text-sm">Solo podés hacer una si un rasgo, conjuro u otra regla te da esa opción.</p>
-        <label className="flex cursor-pointer items-center gap-2 py-2 text-sm">
-          <input type="checkbox" className="size-4 accent-amber-800" checked={hasCunningAction} onChange={event => setHasCunningAction(event.target.checked)} />
-          Ejemplo: tenés Acción Astuta de pícaro y podés intentar esconderte
-        </label>
-        <button type="button" className={button} disabled={!hasCunningAction || turn.bonusUsed} onClick={() => setTurn(current => ({ ...current, bonusUsed: true }))}>
+        <p className="text-sm">Tu rasgo Acción Astuta te permite intentar esconderte, si la situación lo permite. Otros personajes no siempre tienen esta opción.</p>
+        <button type="button" className={button} disabled={turn.bonusUsed} onClick={() => setTurn(current => ({ ...current, bonusUsed: true }))}>
           {turn.bonusUsed ? "Acción adicional usada" : "Intentar esconderte"}
         </button>
       </div>
       <div className="space-y-2 border-t border-amber-200 pt-3">
         <h4 className="font-semibold">Reacción</h4>
-        <p className="text-sm">Responde a un disparador, incluso fuera de tu turno. En este ejemplo, un enemigo sale de tu alcance y provoca un ataque de oportunidad.</p>
-        <button type="button" className={button} disabled={turn.reactionUsed} onClick={() => setTurn(current => ({ ...current, reactionUsed: true }))}>
+        <p className="text-sm">Una reacción responde a un evento, incluso fuera de tu turno. Simulá que un enemigo visible se aleja voluntariamente de tu alcance sin Destrabarse.</p>
+        <button type="button" className={secondary} disabled={enemyLeaves || turn.reactionUsed} onClick={() => setEnemyLeaves(true)}>El enemigo se aleja</button>
+        <p className="text-sm" aria-live="polite">{turn.reactionUsed ? "Ya usaste tu reacción." : enemyLeaves ? "¡Oportunidad de reaccionar!" : "Esperá a que ocurra un evento."}</p>
+        <button type="button" className={button} disabled={!enemyLeaves || turn.reactionUsed} onClick={() => setTurn(current => ({ ...current, reactionUsed: true }))}>
           {turn.reactionUsed ? "Reacción usada" : "Hacer ataque de oportunidad"}
         </button>
       </div>
-      <p className="text-sm">Al comenzar tu próximo turno recuperás la posibilidad de usar una reacción.</p>
+      <p className="text-sm">Al comenzar tu próximo turno recuperás estos recursos en el ejemplo.</p>
       <button type="button" className={secondary} onClick={nextTurn}>Comenzar siguiente turno</button>
     </div>
   );
@@ -158,22 +163,30 @@ export function WizardSimulator() {
   return (
     <div className={box}>
       <h3 className="text-lg font-bold">Recursos de un mago de nivel 2</h3>
-      <p className="text-sm">En este ejemplo, cada lanzamiento gasta un espacio de nivel 1. Probá lanzar Nube de niebla y después Proyectil mágico.</p>
+      <p className="text-sm">Mago de nivel 2 · D&D 2014. Probá lanzar un truco y comparalo con los conjuros que usan espacios.</p>
       <div aria-live="polite" className="space-y-1 rounded-lg bg-white p-3">
         <p className="font-semibold tabular-nums">Espacios de nivel 1: {wizard.slots} de {maxSlots}</p>
+        <div aria-hidden="true" className="flex gap-2 py-1">
+          {Array.from({ length: maxSlots }, (_, i) => (
+            <span key={i} className={"size-6 rounded-md border-2 border-amber-800 " + (i < wizard.slots ? "bg-amber-800" : "bg-white")} />
+          ))}
+        </div>
         <p className="text-sm">Concentración: {wizard.concentrating ? "Nube de niebla activa" : "ningún conjuro activo"}</p>
         <p className="text-sm text-stone-700">{wizard.message}</p>
-        {!wizard.slots && <p className="text-sm font-medium">Sin espacios para volver a lanzar estos conjuros.</p>}
+        {!wizard.slots && <p className="text-sm font-medium">Sin espacios para conjuros de nivel 1. Todavía podés lanzar trucos.</p>}
       </div>
       <div className="flex flex-wrap gap-2">
+        <button type="button" className={button} onClick={() => setWizard(current => ({ ...current, message: current.concentrating ? "Lanzaste Descarga de fuego sin gastar espacios. La nube sigue activa." : "Lanzaste Descarga de fuego sin gastar espacios." }))}>Lanzar Descarga de fuego (truco)</button>
         <button type="button" className={button} disabled={!wizard.slots} onClick={() => cast(false)}>Lanzar Proyectil mágico</button>
         <button type="button" className={button} disabled={!wizard.slots} onClick={() => cast(true)}>Lanzar Nube de niebla</button>
         <button type="button" className={secondary} disabled={!wizard.concentrating} onClick={() => setWizard(current => ({ ...current, concentrating: false, message: "La nube se disipa. No recuperás el espacio gastado." }))}>Terminar concentración</button>
       </div>
       <p className="text-sm">Solo podés concentrarte en un conjuro a la vez. Si recibís daño, puede que tengas que hacer una salvación de Constitución para mantenerlo.</p>
-      <button type="button" className={secondary} onClick={() => setWizard({ ...startingWizard, message: "Recuperaste tus espacios de conjuro. La nube ya terminó." })}>
-        Realizar descanso largo
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className={secondary} onClick={() => setWizard(current => ({ ...current, concentrating: false, message: "Pasó una hora: la nube terminó y tus espacios no cambiaron (Recuperación Arcana no simulada)." }))}>Descanso corto</button>
+        <button type="button" className={secondary} onClick={() => setWizard({ ...startingWizard, message: "Recuperaste tus espacios de conjuro. La nube ya terminó." })}>Descanso largo</button>
+      </div>
+      <p className="text-sm text-stone-700">Ejemplo simplificado: un mago de nivel 2 puede usar Recuperación Arcana una vez por día tras un descanso corto para recuperar un espacio de nivel 1. No simulamos ese rasgo ni los dados de golpe, los objetivos o las tiradas de ataque.</p>
     </div>
   );
 }

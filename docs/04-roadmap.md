@@ -27,3 +27,9 @@ Un prototipo temprano del motor del test podría reducir riesgo sin alterar el a
 - Identidad visual: marca, tipografía, paleta, iconografía, ilustraciones y componentes.
 - Consolidación técnica: accesibilidad, rendimiento, pruebas, responsive, SEO y licencias.
 - Línea paralela de diseño del test vocacional con colaboración psicopedagógica: perfiles de las 12 clases, preguntas, ponderaciones y validación. Integración al final, sin bloquear el resto. Plan propuesto pendiente de confirmación.
+
+
+## 2026-12-23 — Auditorías funcionales
+- Auditorías 01–04 implementadas en la rama de desarrollo.
+- Auditoría 05: nueve cambios aprobados el 15/12, implementados según `08-ux-and-user-flows.md`. Compilación local y comprobaciones a 360 px correctas; CI, despliegue y experiencia con principiantes pendientes.
+- Siguiente: auditoría 06 de coherencia general; identidad visual después. El Test Vocacional sigue al final y su diseño de preguntas/ponderaciones permanece separado.

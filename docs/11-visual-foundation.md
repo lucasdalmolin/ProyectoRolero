@@ -2,7 +2,7 @@
 
 **Estado:** dirección inicial elegida por Lucas (2026-12-28), no diseño definitivo.
 **Rama:** `feature/identidad-visual` (base: auditoría 06, commit `85f0760`).
-**Versión de prueba:** 0.1.4 (refinamiento del prototipo editorial).
+**Versión de prueba:** 0.1.5 (portada ilustrada compacta).
 
 Rolero mantiene su estructura y lógica. La intención es que el responsable pueda definir, probar y modificar la estética sin reescribir simuladores. Alternativa futura: fantasía editorial contemporánea.
 
@@ -119,3 +119,12 @@ Validación: compilación local correcta; Chromium a 360 y 1280 px, navegación,
 - [Dicedrawn](https://freesvg.org/dicedrawn), distribuido por FreeSVG/OpenClipart (ID 100378, publicado el 05/01/2021), dominio público CC0. No se identifica al artista individual en la ficha. Se seleccionaron cuatro dibujos de los siete (d4, d6, d12, d20), se recortaron y reordenaron, y se convirtieron a WebP transparente en `src/assets/illustrations/dice.webp`. No se generó ninguna imagen con IA. El icono d20 original se conserva en el repositorio.
 - `src/features/resources/ResourcesPage.tsx`: página `/recursos`, accesible desde el menú, pie y Acerca de, con ilustraciones/atribuciones, licencias, tipografías, inspiración y fuentes de consulta iniciales. Distingue recursos efectivamente usados de referencias de diseño. Las licencias locales se mantienen bajo `public/licenses/`.
 - Validación: build correcto; Chromium 360/1280 px, carga de cinco ilustraciones de Inicio, menú modal y relación con ruta, Tab/Escape/botón/fondo, enlaces a recursos y créditos, los cuatro simuladores, fuentes locales y licencias. Revisión visual de Inicio y menú en ambos anchos, sin errores de consola ni desbordamientos en los flujos comprobados. Las fuentes educativas aún requieren revisión definitiva.
+
+## Portada compacta y coherencia ilustrada (v0.1.5)
+
+- Portada con cuatro capítulos ilustrados, imágenes de mayor protagonismo, títulos y propósito breve. En móvil se muestran dos columnas salvo anchos muy pequeños. El panel del Test Vocacional se mantiene no interactivo y señala su estado pendiente.
+- Nueva ilustración `adventurer.webp`: archivo original `Elf_BW.png` del mismo pack de Gordy Higgins, dominio público, recortado y optimizado a WebP; no generado con IA.
+- [Bárdica](https://bardica.ar/) reconocida como inspiración original en `/recursos`. No se incorpora contenido ni activos de su sitio.
+- La continuación al pie de las herramientas elimina descripciones repetitivas. El contenido educativo y la lógica de las cuatro herramientas permanecen intactos.
+- Próxima propuesta editorial: encabezados descriptivos, explicaciones cortas, agrupación visual de ejemplos y coherencia entre texto e imagen, evitando ornamentos que distraigan o aumentar las interacciones obligatorias. Referencias: [Nielsen Norman Group, Layer-Cake Pattern](https://www.nngroup.com/articles/layer-cake-pattern-scanning/); principios de coherencia y señalización de Mayer y Fiorella, *The Cambridge Handbook of Multimedia Learning*. Evaluar con principiantes antes de consolidar el diseño.
+- Validación: compilación local correcta; se revisó visualmente Inicio a 360/1280 px. Pendiente de valoración artística por Lucas y revisión editorial de herramientas.

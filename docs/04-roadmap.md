@@ -56,3 +56,8 @@ Un prototipo temprano del motor del test podría reducir riesgo sin alterar el a
 - Imagen de dados poliédricos de dominio público (OpenClipart/FreeSVG, publicada en 2021), en tinta negra, sin generación de imágenes.
 - Página independiente `/recursos` con agradecimientos, fuentes, enlaces y licencias; accesible desde menú, pie y Acerca de.
 - Se mantiene el alcance y los simuladores del MVP; revisión artística y revisión definitiva de contenido pendientes.
+
+## 2026-12-28 — Portada compacta y coherencia ilustrada (v0.1.5)
+- Inicio: cuatro capítulos ilustrados en escritorio, dos columnas en móvil (una en anchos muy pequeños), descripciones breves y menor repetición de acciones.
+- Test pendiente ilustrado con obra de Gordy Higgins; Bárdica como inspiración original en agradecimientos.
+- Próxima propuesta, a validar con Lucas: revisar cada herramienta empezando por Introducción, reducir texto repetido y convertir explicaciones en ejemplos visuales pertinentes sin aumentar pasos obligatorios. No se modifica la lógica de simuladores ni se implementa el test.

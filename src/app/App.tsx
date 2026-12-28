@@ -1,6 +1,5 @@
 import { ArrowRight, ChevronRight, Menu, X } from "lucide-react";
 import { ChapterArt, JournalArt } from "../components/ui/JournalArt";
-import { ToolIcon } from "../components/ui/ToolIcon";
 import { RulesPage } from "../features/reglas/RulesPage";
 import { DadosPage } from "../features/dados/DadosPage";
 import { PartidaPage } from "../features/partida/PartidaPage";
@@ -56,22 +55,16 @@ function ToolMenu(){
    </dialog>
  </>;
 }
-const continuationQuestions = [
-  "¿Querés saber cómo es una partida real?",
-  "¿Querés practicar cómo se resuelven las tiradas?",
-  "¿Querés entender mejor a tu personaje y sus reglas?",
-];
 function ContinueLearning(){
   const {pathname}=useLocation();
   const index=learning.findIndex(t=>pathname==="/herramientas/"+t.slug);
   if(index<0)return null;
   const next=learning[index+1];
   return <section className="journal-continuation">
-    <h2 className="mb-2 text-xl font-semibold">{next?continuationQuestions[index]:"Seguí explorando Rolero"}</h2>
-    <p className="mb-4 text-muted">{next?next.description:"Podés volver a cualquier herramienta cuando necesites consultar una regla o practicar."}</p>
+    <h2 className="mb-3 text-xl font-semibold">Seguí explorando</h2>
     <div className="flex flex-wrap items-center gap-4">
-      {next&&<Link className="rounded-lg bg-brand px-4 py-3 text-on-brand" to={"/herramientas/"+next.slug}>{next.title} →</Link>}
-      <Link className="text-brand underline" to="/">Ver todas las herramientas</Link>
+      {next&&<Link className="rounded-lg bg-brand px-4 py-3 text-on-brand inline-flex items-center gap-2" to={"/herramientas/"+next.slug}>{next.title}<ArrowRight size={16} aria-hidden="true"/></Link>}
+      <Link className="text-brand underline" to="/">Todas las herramientas</Link>
     </div>
   </section>
 }
@@ -82,9 +75,9 @@ function Home(){
    <section className="journal-hero">
      <div className="hero-copy">
        <h1>Descubrí los<br className="hidden sm:block"/> juegos de rol</h1>
-       <p>Aprendé a jugar desde cero con guías breves y ejemplos interactivos.</p>
+       <p>Aprendé jugando, a tu ritmo.</p>
        <Link className="journal-primary" to={"/herramientas/"+first.slug}>Empezá a explorar <ArrowRight size={18} aria-hidden="true"/></Link>
-       <p className="hero-note">Gratis y sin necesidad de registrarte.</p>
+       <p className="hero-note">Gratis y sin registro.</p>
      </div>
      <JournalArt name="campfire" eager className="hero-art"/>
    </section>
@@ -95,15 +88,14 @@ function Home(){
          <ChapterArt icon={t.icon}/>
          <div className="chapter-copy">
            <h3>{t.title}</h3><p>{t.description}</p>
-           <span className="chapter-link">Explorar <ChevronRight size={16} aria-hidden="true"/></span>
+           <span className="chapter-link" aria-hidden="true"><ChevronRight size={20}/></span>
          </div>
        </Link>)}
      </div>
    </section>
    <section className="journal-future" aria-labelledby="future-title">
-     <div className="future-icon"><ToolIcon name={future.icon} className="size-11"/></div>
-     <div><h2 id="future-title">{future.title}</h2><p>{future.description}</p></div>
-     <span className="future-status">Próximamente</span>
+     <ChapterArt icon={future.icon}/>
+     <div className="future-copy"><span className="future-status">Próximamente</span><h2 id="future-title">{future.title}</h2><p>{future.description}</p></div>
    </section>
  </>;
 }

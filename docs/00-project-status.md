@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Punto actual:** refinamiento del diario ilustrado (v0.1.4) — 2026-12-28
+**Punto actual:** portada ilustrada compacta (v0.1.5) — 2026-12-28
 
 **Fase actual:** experimentación visual (diario de aventurero); contenido definitivo y validación con principiantes pendientes.
 
@@ -14,6 +14,7 @@
 - Base visual v0.1.2: tokens, tipografías e iconos; dirección artística elegida por Lucas. Ver `11-visual-foundation.md`.
 - Prototipo visual v0.1.3 en rama de identidad visual: portada, catálogo editorial, menú responsive, índice lateral de guías e ilustraciones originales de Gordy Higgins. Pendiente de revisión estética por Lucas.
 - Refinamiento v0.1.4: menú lateral unificado en escritorio y móvil, ilustración de dados de dominio público y página de recursos/agradecimientos. Pendiente de revisión visual de Lucas.
+- Prototipo v0.1.5: Inicio más visual y conciso, test pendiente ilustrado, Bárdica reconocida como inspiración original. Próximo: revisión visual y editorial pantalla por pantalla; no se cambia la lógica educativa.
 - Test Vocacional del Aventurero reservado para el tramo final: preguntas y ponderaciones a trabajar con el usuario y su compañera.
 
 ## Próximos pasos

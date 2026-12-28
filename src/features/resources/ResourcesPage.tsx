@@ -33,7 +33,7 @@ export function ResourcesPage() {
       <div className="resource-art-list">
         <ArtCredit name="campfire" title="Public Domain Fantasy Art Pack" author="Gordy Higgins"
           href="https://gordyh.itch.io/public-domain-fantasy-art-pack" license="Dominio público · Recorte, reducción y conversión a WebP.">
-          Los dibujos de la portada, la introducción, la partida y las reglas provienen de su colección de fantasía. Gracias por compartirlos libremente.
+          Los dibujos de la portada, la introducción, la partida, las reglas y el test vocacional provienen de su colección de fantasía. Gracias por compartirlos libremente.
         </ArtCredit>
         <ArtCredit name="dice" title="Dicedrawn" author="OpenClipart · distribuido por FreeSVG"
           href="https://freesvg.org/dicedrawn" license={<><SourceLink href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0)</SourceLink> · Selección de cuatro dados, reordenamiento y conversión a WebP.</>}>
@@ -52,6 +52,7 @@ export function ResourcesPage() {
     <section aria-labelledby="inspiration-credits">
       <h2 id="inspiration-credits">Inspiración visual</h2>
       <dl className="resource-list">
+        <div><dt><SourceLink href="https://bardica.ar/">Bárdica</SourceLink></dt><dd>Inspiración original de Rolero por su forma de presentar herramientas de rol en español, con una identidad propia. Gracias por motivarnos a crear este proyecto.</dd></div>
         <div><dt><SourceLink href="https://www.adventure.game/">Quest</SourceLink></dt><dd>Referencia para una navegación simple y una bienvenida accesible al mundo del rol.</dd></div>
         <div><dt><SourceLink href="https://cairnrpg.com/">Cairn</SourceLink></dt><dd>Referencia para la organización editorial, la lectura por capítulos y la identidad de manual de aventuras.</dd></div>
       </dl>

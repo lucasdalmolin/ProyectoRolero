@@ -31,7 +31,7 @@ export function DadosPage() {
   const [throws, setThrows] = useState<number[]>([]);
   const chosenIndex = throws.length === 2 && (mode === "adv" ? throws[1] > throws[0] : throws[1] < throws[0]) ? 1 : 0;
   const chosen = throws[chosenIndex];
-  return <ToolPage title="Guía de dados" description="Conocé los dados, interpretá tiradas y experimentá con ejemplos." edition="D&D 5e (2014)">
+  return <ToolPage title="Guía de dados" description="Conocé los dados, interpretá tiradas y experimentá con ejemplos." edition="D&D 5e (2014)" sections={[{id:"primera-tirada",title:"Tu primera tirada"},{id:"tipos-de-dados",title:"Conocé los dados"},{id:"modificadores",title:"Modificadores y competencia"},{id:"ataque-y-dano",title:"Ataque y daño"},{id:"ventaja-desventaja",title:"Ventaja y desventaja"},{id:"calculador",title:"Calculador de tiradas"}]}>
     <Accordion id="primera-tirada" title="1. Tu primera tirada" initiallyOpen>
       <p>No todas las acciones necesitan dados. Cuando el resultado es incierto, el director de juego (DM) puede pedirte una tirada. Imaginá que intentás abrir una puerta trabada por la fuerza. Para resolverlo usás un d20 (un dado de 20 caras).</p>
       <div className="my-4 grid grid-cols-2 gap-2"><div className="rounded-lg bg-surface-soft p-3">Clase de Dificultad (CD) <strong className="block text-2xl">15</strong></div><div className="rounded-lg bg-surface-soft p-3">Modificador de Fuerza <strong className="block text-2xl">+3</strong></div></div><p className="mb-3">Tirá un d20 y sumá 3. Si el total alcanza o supera 15, abrís la puerta.</p>

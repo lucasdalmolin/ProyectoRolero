@@ -8,7 +8,7 @@ export function PartidaPage() {
   const [index, setIndex] = useState(0);
   const [perspective, setPerspective] = useState<"player" | "dm">("player");
   const scene = scenes[index];
-  return <ToolPage title="Cómo funciona una partida" description="Descubrí cómo los jugadores y el director de juego (DM) construyen una historia juntos. Observá una misma partida desde ambos lados de la mesa.">
+  return <ToolPage title="Cómo funciona una partida" description="Descubrí cómo los jugadores y el director de juego (DM) construyen una historia juntos. Observá una misma partida desde ambos lados de la mesa." sections={[{id:"simulation-title",title:"Una misma partida, dos perspectivas"},{id:"momentos",title:"Los momentos de una partida"}]}>
     <section aria-labelledby="simulation-title" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
       <h2 id="simulation-title" className="text-2xl font-semibold">Una misma partida, dos perspectivas</h2>
       <StepProgress current={index+1} total={scenes.length} label="Escena"/>
@@ -27,7 +27,7 @@ export function PartidaPage() {
       <div className="flex flex-wrap gap-2"><button type="button" disabled={index === 0} onClick={() => setIndex(i => i - 1)} className="rounded-lg border border-border-strong px-4 py-3 disabled:opacity-40">Anterior</button><button type="button" onClick={() => { if (index === scenes.length - 1) { setIndex(0); setPerspective("player"); } else setIndex(i => i + 1); }} className="flex-1 rounded-lg bg-brand px-4 py-3 font-medium text-on-brand">{index === scenes.length - 1 ? "Volver a empezar" : "Siguiente escena"}</button></div>
       {index === scenes.length - 1 && <p className="mt-5 border-t border-border pt-4 font-medium">El DM juega con vos, no contra vos. Lo importante es construir una historia juntos.</p>}
     </section>
-    <section className="mt-8"><h2 className="mb-4 text-2xl font-semibold">Los momentos de una partida</h2><div className="grid gap-3">{sessionSections.map(section => <article key={section.title} className="rounded-xl border border-border bg-surface p-4"><h3 className="mb-2 font-semibold">{section.title}</h3><p className="text-ink-soft">{section.text}</p></article>)}</div></section>
+    <section className="mt-8"><h2 id="momentos" className="mb-4 text-2xl font-semibold">Los momentos de una partida</h2><div className="grid gap-3">{sessionSections.map(section => <article key={section.title} className="rounded-xl border border-border bg-surface p-4"><h3 className="mb-2 font-semibold">{section.title}</h3><p className="text-ink-soft">{section.text}</p></article>)}</div></section>
     <p className="mt-6 text-sm text-muted">Contenido y ejemplos provisionales: se revisarán antes del lanzamiento.</p>
   </ToolPage>;
 }

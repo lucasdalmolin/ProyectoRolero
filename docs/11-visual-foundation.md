@@ -2,7 +2,7 @@
 
 **Estado:** dirección inicial elegida por Lucas (2026-12-28), no diseño definitivo.
 **Rama:** `feature/identidad-visual` (base: auditoría 06, commit `85f0760`).
-**Versión de prueba:** 0.1.2.
+**Versión de prueba:** 0.1.3 (prototipo editorial).
 
 Rolero mantiene su estructura y lógica. La intención es que el responsable pueda definir, probar y modificar la estética sin reescribir simuladores. Alternativa futura: fantasía editorial contemporánea.
 
@@ -87,3 +87,27 @@ Referencias: [Tailwind v4 — theme](https://tailwindcss.com/docs/theme), [Lucid
 - Revisión visual de Inicio en ambos anchos; ajuste de foco del contenido principal y tamaño de tarjetas en móvil. Se mantiene el foco visible de controles interactivos.
 - Contraste calculado para pares principales: tinta sobre papel 11.87:1, texto secundario sobre papel 5.54:1, texto sobre botón principal 8.92:1. No equivale a auditoría integral de accesibilidad.
 - Pendientes: validación artística por Lucas, confirmación de CI/preview y pruebas con usuarios. Sin fusión a producción.
+
+## Prototipo editorial ilustrado (v0.1.3)
+
+Referencia de organización: [Cairn](https://cairnrpg.com/), por su jerarquía editorial, acceso directo por tema y ayudas de navegación. Composición propia de Rolero: papel cálido, tinta y oliva, sin reproducir el diseño ni los recursos del sitio de referencia.
+
+- Portada con llamada a explorar y catálogo en dos columnas en escritorio, una en móvil. Test Vocacional visible como pendiente, no como enlace activo.
+- Navegación horizontal a partir de 960 px y hamburguesa debajo de ese ancho; índice lateral de secciones en Introducción, Partida y Dados en escritorio, con enlaces a contenido existente. Reglas conserva su navegación por categorías, sin duplicarla.
+- La paleta permanece intacta en `theme.css`. La composición vive en `src/styles/journal.css`, las ilustraciones en `src/assets/illustrations/` y su asociación con herramientas en `src/components/ui/JournalArt.tsx`.
+- No hay logo definitivo, ilustraciones por escena, texturas, cambios de reglas ni nuevas mecánicas.
+
+### Ilustraciones
+
+[Gordy Higgins — Public Domain Fantasy Art Pack](https://gordyh.itch.io/public-domain-fantasy-art-pack). El autor declara dominio público y ausencia de IA generativa. Los archivos proceden directamente de los ZIP originales del 11/06/2024 y 25/07/2024; no se incorpora material generado ni arte de Cairn. Se conservan dibujos monocromos y se implementa integración con el color de papel mediante CSS (multiply), recorte de márgenes, reducción de resolución y conversión a WebP. Créditos voluntarios en Acerca de.
+
+| Recurso local | Archivo original | Uso |
+|---|---|---|
+| campfire.webp | Fighter_BW.png | Portada |
+| expedition.webp | EnteringTheCave_BW.png | Introducción |
+| party.webp | ShieldAttack_BW.png | Partida |
+| magic.webp | MagicUser_BW.png | Reglas |
+
+Dados mantiene el icono d20 y el test el de capucha. Las imágenes son decorativas: el texto contiguo comunica el propósito, por eso tienen alt vacío.
+
+Validación: compilación local correcta; Chromium a 360 y 1280 px, navegación, apertura por índice, acordeones con teclado, miniaventura y reinicio, perspectivas, calculador, combate/magia, créditos, carga de ilustraciones y ausencia de errores de consola o desbordamiento horizontal en las rutas y flujos verificados. Pendiente: evaluación estética por Lucas y pruebas integrales de accesibilidad con usuarios.

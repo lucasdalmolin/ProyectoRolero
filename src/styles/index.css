@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./theme.css";
+@import "./journal.css";
 
 @layer base {
   :root {

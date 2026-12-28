@@ -11,3 +11,6 @@
 
 ## Criterio provisional
 Mantener trazabilidad del origen y la edición del contenido. No copiar material no autorizado. Validar licencias con fuentes oficiales antes de publicar reglas, clases, hechizos u otros textos.
+
+## Créditos públicos
+La página `/recursos` (v0.1.4) registra las ilustraciones y sus licencias, iconos, tipografías, inspiración visual y fuentes de consulta iniciales. Las referencias visuales Quest y Cairn no son material incorporado. Al añadir nuevos recursos, actualizar la página y la documentación visual; mantener la revisión educativa de licencias separada y pendiente de validación definitiva.

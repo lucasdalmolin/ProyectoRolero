@@ -4,29 +4,56 @@ import { ToolIcon } from "../components/ui/ToolIcon";
 import { RulesPage } from "../features/reglas/RulesPage";
 import { DadosPage } from "../features/dados/DadosPage";
 import { PartidaPage } from "../features/partida/PartidaPage";
+import { ResourcesPage } from "../features/resources/ResourcesPage";
 import { IntroPage } from "../features/intro-rol/IntroPage";
 import { useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation, useNavigationType } from "react-router";
 import { tools } from "../data/tools";
 const learning = tools.filter(t=>t.category==="Aprendé a jugar" && t.available);
-const navLabels = ["Introducción", "La partida", "Dados", "Reglas"];
 function ToolMenu(){
  const [open,setOpen]=useState(false);
  const {pathname}=useLocation();
- const close=()=>setOpen(false);
+ const dialog=useRef<HTMLDialogElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
- const isCurrent=(slug:string)=>pathname==="/herramientas/"+slug;
+ const close=()=>dialog.current?.close();
+ const openMenu=()=>{
+   dialog.current?.showModal();
+   setOpen(true);
+ };
+ const current=(path:string)=>pathname===path?"page" as const:undefined;
  return <>
-   <div className="desktop-navigation">
-     {learning.map((t,i)=><Link key={t.slug} to={"/herramientas/"+t.slug} aria-current={isCurrent(t.slug)?"page":undefined}>{navLabels[i]}</Link>)}
-     <Link to="/acerca-de" aria-current={pathname==="/acerca-de"?"page":undefined}>Acerca de</Link>
-   </div>
-   <button ref={trigger} onKeyDown={e=>{if(e.key==="Escape")close()}} type="button" aria-label={open?"Cerrar menú":"Abrir menú"} aria-expanded={open} aria-controls="tool-menu" className="mobile-menu-trigger" onClick={()=>setOpen(v=>!v)}>{open?<X size={24} aria-hidden="true"/>:<Menu size={24} aria-hidden="true"/>}</button>
-   <div id="tool-menu" hidden={!open} onKeyDown={e=>{if(e.key==="Escape"){close();trigger.current?.focus()}}} className="mobile-navigation">
-     <Link to="/" onClick={close} aria-current={pathname==="/"?"page":undefined}>Inicio</Link>
-     {learning.map(t=><Link key={t.slug} to={"/herramientas/"+t.slug} aria-current={isCurrent(t.slug)?"page":undefined} onClick={close}><ToolIcon name={t.icon} className="size-5"/>{t.title}</Link>)}
-     <Link to="/acerca-de" onClick={close} aria-current={pathname==="/acerca-de"?"page":undefined}>Acerca de Rolero</Link>
-   </div>
+   <button ref={trigger} type="button" aria-label="Abrir menú" aria-expanded={open} aria-haspopup="dialog" aria-controls="tool-menu" className="journal-menu-trigger" onClick={openMenu}>
+     <Menu size={24} aria-hidden="true"/><span>Menú</span>
+   </button>
+   <dialog ref={dialog} id="tool-menu" aria-label="Menú de Rolero" className="site-drawer"
+     onClose={()=>{setOpen(false);trigger.current?.focus()}}
+     onKeyDown={e=>{
+       if(e.key!=="Tab")return;
+       const focusable=e.currentTarget.querySelectorAll<HTMLElement>("button, a[href]");
+       const first=focusable[0], last=focusable[focusable.length-1];
+       if(e.shiftKey && document.activeElement===first){e.preventDefault();last?.focus()}
+       else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first?.focus()}
+     }}
+     onClick={e=>{if(e.target===e.currentTarget)close()}}>
+     <div className="drawer-content">
+       <div className="drawer-header">
+         <span className="journal-wordmark" aria-hidden="true">Rolero<span>.</span></span>
+         <button type="button" aria-label="Cerrar menú" onClick={close} className="drawer-close" autoFocus><X size={24} aria-hidden="true"/></button>
+       </div>
+       <nav aria-label="Secciones de Rolero" className="drawer-navigation">
+         <Link to="/" onClick={close} aria-current={current("/")}>Inicio</Link>
+         <div className="drawer-group">
+           <h2>Aprendé a jugar</h2>
+           {learning.map(t=><Link key={t.slug} to={"/herramientas/"+t.slug} aria-current={current("/herramientas/"+t.slug)} onClick={close}>{t.title}</Link>)}
+         </div>
+         <div className="drawer-group">
+           <h2>El proyecto</h2>
+           <Link to="/acerca-de" onClick={close} aria-current={current("/acerca-de")}>Acerca de Rolero</Link>
+           <Link to="/recursos" onClick={close} aria-current={current("/recursos")}>Recursos y agradecimientos</Link>
+         </div>
+       </nav>
+     </div>
+   </dialog>
  </>;
 }
 const continuationQuestions = [
@@ -80,7 +107,7 @@ function Home(){
    </section>
  </>;
 }
-function About(){return <div className="max-w-2xl space-y-4"><h1 className="text-3xl font-bold">Acerca de Rolero</h1><p>Rolero te ayuda a descubrir los juegos de rol de mesa, incluso si nunca jugaste.</p><p>Encontrá guías breves y ejemplos interactivos, con D&D 5e (2014) como referencia para las reglas. Podés explorar a tu ritmo, gratis y sin registrarte.</p><Link className="text-brand underline" to="/">Explorá las herramientas</Link><section className="border-t border-border pt-4 text-sm text-muted space-y-2"><h2 className="font-semibold text-ink text-lg">Créditos visuales</h2><p>Ilustraciones originales de <a className="text-brand underline" href="https://gordyh.itch.io/public-domain-fantasy-art-pack">Gordy Higgins · Public Domain Fantasy Art Pack</a>, de dominio público. Selección en blanco y negro, recorte de márgenes y conversión a WebP para Rolero.</p><p>Iconos de <a className="text-brand underline" href="https://game-icons.net/">Game-icons.net</a>: <a className="text-brand underline" href="https://github.com/game-icons/icons/tree/master/lorc">Lorc</a> (compás, conversación, pergamino y capucha) y Delapouite (<a className="text-brand underline" href="https://game-icons.net/1x1/delapouite/dice-twenty-faces-twenty.html">d20</a>). Adaptados sin fondo y con color de la interfaz. Licencia <a className="text-brand underline" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p><p>Iconos de interfaz: <a className="text-brand underline" href="/licenses/lucide.txt">Lucide</a>. Fuentes: <a className="text-brand underline" href="/licenses/alegreya.txt">Alegreya</a> y <a className="text-brand underline" href="/licenses/source-sans-3.txt">Source Sans 3</a>.</p></section></div>}
+function About(){return <div className="max-w-2xl space-y-4"><h1 className="text-3xl font-bold">Acerca de Rolero</h1><p>Rolero te ayuda a descubrir los juegos de rol de mesa, incluso si nunca jugaste.</p><p>Encontrá guías breves y ejemplos interactivos, con D&D 5e (2014) como referencia para las reglas. Podés explorar a tu ritmo, gratis y sin registrarte.</p><Link className="text-brand underline block" to="/">Explorá las herramientas</Link><Link className="text-brand underline block" to="/recursos">Recursos y agradecimientos</Link></div>}
 export function App(){
   const {pathname,hash,key,state}=useLocation();
   const navigationType=useNavigationType();
@@ -109,4 +136,4 @@ export function App(){
       }
     });
     return ()=>cancelAnimationFrame(frame);
-  },[pathname,hash,key,state,navigationType]);return <div className="flex min-h-screen flex-col"><header className="journal-header"><nav aria-label="Navegación principal" className="journal-nav"><Link to="/" aria-label="Rolero, inicio" aria-current={pathname==="/"?"page":undefined} className="journal-wordmark">Rolero<span aria-hidden="true">.</span></Link><ToolMenu key={pathname}/></nav></header><main ref={main} tabIndex={-1} className="journal-main"><Routes><Route path="/" element={<Home/>}/><Route path="/acerca-de" element={<About/>}/><Route path="/herramientas/introduccion-al-rol" element={<IntroPage/>}/><Route path="/herramientas/como-funciona-una-partida" element={<PartidaPage/>}/><Route path="/herramientas/guia-de-dados" element={<DadosPage/>}/><Route path="/herramientas/conceptos-y-reglas" element={<RulesPage/>}/><Route path="*" element={<><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></>}/></Routes><ContinueLearning/></main><footer className="mt-auto border-t border-border bg-surface"><div className="journal-footer"><span>Rolero · Versión v{__APP_VERSION__}</span><Link className="underline underline-offset-2" to="/acerca-de">Créditos</Link><span title="Identificador único generado al compilar">Build {__BUILD_ID__} (UTC)</span></div></footer></div>}
+  },[pathname,hash,key,state,navigationType]);return <div className="flex min-h-screen flex-col"><header className="journal-header"><nav aria-label="Navegación principal" className="journal-nav"><ToolMenu key={pathname}/><Link to="/" aria-label="Rolero, inicio" aria-current={pathname==="/"?"page":undefined} className="journal-wordmark">Rolero<span aria-hidden="true">.</span></Link></nav></header><main ref={main} tabIndex={-1} className="journal-main"><Routes><Route path="/" element={<Home/>}/><Route path="/acerca-de" element={<About/>}/><Route path="/recursos" element={<ResourcesPage/>}/><Route path="/herramientas/introduccion-al-rol" element={<IntroPage/>}/><Route path="/herramientas/como-funciona-una-partida" element={<PartidaPage/>}/><Route path="/herramientas/guia-de-dados" element={<DadosPage/>}/><Route path="/herramientas/conceptos-y-reglas" element={<RulesPage/>}/><Route path="*" element={<><h1>Página no encontrada</h1><Link to="/">Volver al inicio</Link></>}/></Routes><ContinueLearning/></main><footer className="mt-auto border-t border-border bg-surface"><div className="journal-footer"><span>Rolero · Versión v{__APP_VERSION__}</span><Link className="underline underline-offset-2" to="/recursos">Recursos y agradecimientos</Link><span title="Identificador único generado al compilar">Build {__BUILD_ID__} (UTC)</span></div></footer></div>}

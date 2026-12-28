@@ -50,3 +50,9 @@ Un prototipo temprano del motor del test podría reducir riesgo sin alterar el a
 - Portada y catálogo ilustrados, navegación desktop y hamburguesa mobile; encabezado editorial común e índices laterales en las guías con secciones largas.
 - Sin cambios en la lógica, el alcance ni el contenido educativo de los simuladores. El test sigue pendiente.
 - Próximo: revisar el prototipo con Lucas y ajustar a su criterio antes de consolidar los estilos.
+
+## 2026-12-28 — Refinamiento de navegación y créditos (v0.1.4)
+- Menú lateral común a todos los tamaños, inspirado en la sencillez de Quest con identidad editorial propia; se conservan los índices y la paleta.
+- Imagen de dados poliédricos de dominio público (OpenClipart/FreeSVG, publicada en 2021), en tinta negra, sin generación de imágenes.
+- Página independiente `/recursos` con agradecimientos, fuentes, enlaces y licencias; accesible desde menú, pie y Acerca de.
+- Se mantiene el alcance y los simuladores del MVP; revisión artística y revisión definitiva de contenido pendientes.

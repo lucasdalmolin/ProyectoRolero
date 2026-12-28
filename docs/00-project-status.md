@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-**Punto actual:** prototipo de diario ilustrado (v0.1.3) — 2026-12-28
+**Punto actual:** refinamiento del diario ilustrado (v0.1.4) — 2026-12-28
 
 **Fase actual:** experimentación visual (diario de aventurero); contenido definitivo y validación con principiantes pendientes.
 
@@ -13,6 +13,7 @@
 - Auditorías 01–05 implementadas. Auditoría 06: coherencia general implementada en v0.1.1, con compilación CI y despliegue de preview confirmados. Revisión de usuario realizada favorablemente; pruebas con principiantes pendientes.
 - Base visual v0.1.2: tokens, tipografías e iconos; dirección artística elegida por Lucas. Ver `11-visual-foundation.md`.
 - Prototipo visual v0.1.3 en rama de identidad visual: portada, catálogo editorial, menú responsive, índice lateral de guías e ilustraciones originales de Gordy Higgins. Pendiente de revisión estética por Lucas.
+- Refinamiento v0.1.4: menú lateral unificado en escritorio y móvil, ilustración de dados de dominio público y página de recursos/agradecimientos. Pendiente de revisión visual de Lucas.
 - Test Vocacional del Aventurero reservado para el tramo final: preguntas y ponderaciones a trabajar con el usuario y su compañera.
 
 ## Próximos pasos

@@ -1,14 +1,15 @@
 import campfire from "../../assets/illustrations/campfire.webp";
 import expedition from "../../assets/illustrations/expedition.webp";
 import party from "../../assets/illustrations/party.webp";
+import dice from "../../assets/illustrations/dice.webp";
 import magic from "../../assets/illustrations/magic.webp";
 import { ToolIcon } from "./ToolIcon";
 import type { ToolIconName } from "./ToolIcon";
 
-const art = { campfire, expedition, party, magic };
+const art = { campfire, expedition, party, magic, dice };
 export type JournalArtName = keyof typeof art;
 
-/** Original public-domain art by Gordy Higgins; optimized locally for the web. */
+/** Public-domain illustrations by Gordy Higgins and OpenClipart; optimized locally for the web. */
 export function JournalArt({ name, className = "", eager = false }: {
   name: JournalArtName; className?: string; eager?: boolean;
 }) {
@@ -17,7 +18,7 @@ export function JournalArt({ name, className = "", eager = false }: {
 }
 
 export const toolArt: Partial<Record<ToolIconName, JournalArtName>> = {
-  compass: "expedition", conversation: "party", scroll: "magic",
+  compass: "expedition", conversation: "party", scroll: "magic", d20: "dice",
 };
 
 export function ChapterArt({ icon, className = "" }: { icon: ToolIconName; className?: string }) {

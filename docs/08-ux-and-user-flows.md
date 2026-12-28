@@ -115,3 +115,44 @@ La creación, edición, guardado y descarga de fichas de personajes pertenece a 
 - Referencia de dados desplegable; añadir ejemplo de ataque y daño, incluidos críticos. Mantener ventaja/desventaja sin probabilidades.
 - Reservar calculador completo de características y competencias para Conceptos y reglas básicas, con lógica reutilizable.
 - Cambios implementados; pendiente de validación.
+
+## 2026-12-03 — Consolidación de navegación
+- Conceptos y reglas básicas: simuladores validados por el usuario.
+- Recorrido opcional de cuatro herramientas desde inicio, catálogo independiente y enlaces de continuación.
+- Menú desplegable responsive, sin progreso persistente ni lecciones obligatorias.
+- Test vocacional reservado para el final. Diseño de navegación pendiente de validación visual del usuario.
+
+## Auditoría 01 — Inicio y navegación (2026-12-03)
+Aprobada por el responsable del proyecto e implementada en la rama de desarrollo. Encabezado orientado a principiantes, gratuidad y ausencia de registro explícitas, descripciones centradas en beneficios, tarjetas disponibles completamente enlazadas, recomendación única de inicio, cierre del menú con Escape, desplazamiento al inicio y foco en contenido principal al cambiar de ruta, ampliación de Acerca de. Iconografía definitiva pospuesta. Pendientes: compilación, despliegue, pruebas responsive y con principiantes. Principio transversal: información acotada, interactiva e intuitiva; cada interacción debe aportar valor educativo. Próxima auditoría: Introducción a los juegos de rol.
+
+## Auditoría 02 — Introducción al rol
+Aprobada e implementada: textos breves revisados, DM colaborativo, acceso sin materiales especiales, enlace contextual a dados, libertad de acción explícita, consecuencia inmediata, corrección de llave sin uso, alternativa de avanzar rápido y cierre educativo. Se conserva la estructura de cinco acordeones y tres decisiones. Equilibrio narrativo, compilación, despliegue y pruebas con principiantes pendientes de validación.
+
+## Auditoría 03 — Cómo funciona una partida (2026-12-14)
+Cambios aprobados e implementados: diálogos separados, perspectivas simplificadas, ejemplo 14+3 contra dificultad 15, eliminación de instrucciones repetidas, revisión de momentos de partida y enlace contextual a dados. Pendiente validar ruta, compilación, despliegue y pruebas con principiantes.
+
+## Auditoría 04 — Guía de dados (2026-12-15)
+Ocho cambios aprobados e implementados: acordeones independientes con primera sección abierta, primera tirada simplificada, iconos esquemáticos, competencia binaria sin Pericia, ataque y daño en etapas, contexto de ventaja/desventaja, calculador al final con apertura contextual y referencia a características corregida. Se mantienen las reglas 2014 y las capacidades del calculador. Pendiente verificar compilación, despliegue, navegación y pruebas móviles.
+
+
+## Auditoría 05 — Conceptos y reglas básicas (2026-12-23)
+Se implementan los nueve cambios aprobados el 15/12 en la rama de desarrollo: navegación en cuatro categorías con nombres breves; ejemplo de una druida para relacionar clase, subclase, especie y trasfondo; explorador de características y situaciones conservado; tiradas según su propósito con enlace a Guía de dados; pícaro de nivel 2 fijo con movimiento repartible, acción adicional por Acción Astuta y reacción condicionada a un evento; mago de nivel 2 con espacios visibles, truco sin consumo y descansos; acordeones sobre ronda/turno, 0 PG, dados de golpe, descansos y conjuros preparados/conocidos; nota de diferencias entre ediciones con 2014 como base.
+
+Límites: no se simulan Recuperación Arcana (se explica), dados de golpe gastados, ataques ni objetivos. Nube de niebla dura hasta una hora; concluye al realizar un descanso corto o largo. No se introduce buscador, selector de edición, calculador de personaje adicional ni porcentajes. El antiguo CharacterSimulator queda para revisión técnica posterior. Test Vocacional fuera de esta auditoría. Fuentes: [reglas 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014), [cambios 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024).
+
+Validación local (2026-12-23): `npm ci` con lockfile y `npm run build` correctos. Prueba de la compilación con Chromium a 360 px: sin desbordamiento horizontal ni errores de página. Se verificaron los siguientes flujos: navegación y explorador a 360 px y con teclado; movimiento antes/después de una acción, reacción solo tras el disparador y reinicio siguiente turno; truco con 0 espacios, concentración conservada con truco/Proyectil mágico, descanso corto sin restauración simulada, largo a 3/3 y fin de niebla. Pendiente: confirmar CI y despliegue del commit de la auditoría y validación con principiantes; no confundir con el anterior. Próxima auditoría: coherencia general (06).
+
+## Auditoría 06 — Coherencia general (2026-12-28)
+Se continúa con las ocho propuestas de la revisión de coherencia, sin modificar el alcance ni el diseño visual definitivo:
+1. `ToolPage` unifica regreso, encabezados, objetivo, edición y contenedor.
+2. Enlaces contextuales directos mediante fragmentos estables; abren el acordeón o seleccionan la categoría de reglas adecuada y sitúan el foco. Se conservan las rutas originales y la navegación libre.
+3. Guía editorial transversal (`10-editorial-guide.md`), voseo y términos definidos al aparecer.
+4. Cada herramienta conserva su propósito; se eliminan repeticiones extensas sin quitar el contexto imprescindible de las entradas independientes.
+5. Se recuperan ejemplos conocidos (puerta, mercader, Lía) sin un recorrido narrativo obligatorio.
+6. Se aclaran d20, puntuación/modificador, CD y CA, excepciones de 1/20 natural en ataques, salvación de ejemplo y concentración. El calculador incorpora un ejemplo de curación 1d8 + 3 de 2014, con resultado interpretado y límite de PG máximos; editar la expresión vuelve al cálculo genérico.
+7. Acordeones nativos compartidos e independientes (primera sección abierta cuando procede); foco en escenas de miniaventura tras elegir o reiniciar, reinicio de perspectiva en el ejemplo de partida. Los simuladores y el indicador de pasos conservan su lógica.
+8. Recomendaciones al pie con preguntas y destino explícito, sin curso obligatorio ni indicadores globales de completitud.
+
+Versión funcional 0.1.1. Sin cambios en test vocacional, backend, almacenamiento, identidad visual o alcance de las reglas. El buscador se mantiene pospuesto. Las notas anteriores son históricas; esta entrada y la guía editorial describen los criterios vigentes.
+
+Validación local (2026-12-28): instalación desde lockfile con `npm ci` y compilación `npm run build` correctas. Pruebas automatizadas sobre el build con Chromium headless a 360 y 1280 px: navegación desde menú, acordeones independientes y teclado, enlaces profundos con apertura y foco, selección de categorías y regreso del navegador, ejemplo de curación (resultado controlado 8 PG), retorno a cálculo genérico, 1 y 20 natural en ataque (daño crítico), movimiento y reacción de combate, recursos de magia y descanso largo, final y reinicio de miniaventura y perspectivas de partida. Sin errores de consola ni desbordamiento horizontal en las entradas comprobadas. El entorno de prueba del navegador se instaló aparte, sin dependencias nuevas en Rolero. Pendiente confirmar la ejecución de CI y el despliegue de Vercel, revisión de usuario y validación con principiantes.

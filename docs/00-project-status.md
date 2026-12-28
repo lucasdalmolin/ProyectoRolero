@@ -1,30 +1,29 @@
 # Estado del proyecto
 
-**Punto de control:** 03 — 2026-11-19  
-**Fase actual:** preparación técnica y primer incremento de desarrollo.  
-**Fuente de verdad:** GitHub `lucasdalmolin/ProyectoRolero`.
+**Punto actual:** auditoría 06 — 2026-12-28
 
-## Hitos completados
-- Visión, público inicial de Argentina, idioma rioplatense y acceso web gratuito sin login obligatorio.
-- Enfoque educativo: rol de mesa en general, con D&D 5e como primer sistema concreto y notas pertinentes de 2014/2024.
-- Inventario y **alcance funcional de las cinco herramientas del MVP aprobados**: Introducción a los juegos de rol, Cómo funciona una partida, Guía de dados, Conceptos y reglas básicas, Test Vocacional del Aventurero.
-- Revisión del MVP completada; las cinco herramientas permanecen en el alcance.
+**Fase actual:** consolidación funcional del MVP antes de contenido definitivo e identidad visual.
 
-## Punto actual
-El alcance funcional del MVP está **aprobado**. La UX inicial se considera suficientemente definida para comenzar desarrollo incremental, con detalles revisables en `08-ux-and-user-flows.md`; siguen pendientes contenidos finales, motor del test, licencias, arquitectura e implementación.
+**Fuente de verdad:** GitHub `lucasdalmolin/ProyectoRolero`, rama `feature/reglas-simuladores-ci` para desarrollo; no confundir con producción.
+
+## Hitos
+- Visión, público inicial de Argentina, voseo, acceso web gratuito sin cuenta y alcance funcional de cinco herramientas aprobados.
+- Stack base React + TypeScript + Vite + Tailwind, arquitectura modular frontend-first, despliegue Vercel y versión/build visibles.
+- Cuatro herramientas educativas implementadas en la rama de desarrollo: Introducción, Partida, Dados y Reglas.
+- Auditorías 01–05 implementadas. Auditoría 06: coherencia general implementada en v0.1.1, con validación de usuario y despliegue pendientes.
+- Test Vocacional del Aventurero reservado para el tramo final: preguntas y ponderaciones a trabajar con el usuario y su compañera.
 
 ## Próximos pasos
-1. UX inicial cerrada para iniciar implementación; iterar con pruebas de usuarios.
-2. Definir dominio y contenido, incluyendo motor de afinidad del test y diferencias de ediciones.
-3. Investigar licencias y fuentes de contenido D&D.
-4. Elegir arquitectura y stack a partir de los requisitos (siguiente decisión).
-5. Implementar incrementalmente y validar con principiantes.
+1. Validación de la auditoría 06 por el responsable.
+2. Revisión definitiva de contenidos, fuentes y licencias.
+3. Identidad visual: marca, tipografía, paleta, iconos e ilustraciones.
+4. Consolidación técnica: responsive, accesibilidad, rendimiento, pruebas, SEO y despliegue.
+5. Integración del Test Vocacional (12 clases, preguntas, ponderaciones, explicación de afinidad, resultados compartibles).
+6. Validación con principiantes, ajustes y lanzamiento.
 
-## Pendiente / no decidido
-- Detalles finales de navegación contextual, buscador, responsive, accesibilidad y estados de interacción.
-- Preguntas del test (a cargo del usuario y su compañera), rasgos, ponderaciones y desempates.
-- Si el test recomienda especies: **pendiente**.
-- Curaduría de enlaces externos, contenido permitido en SRD 2014/2024 y combinaciones narrativas.
-- Persistencia, exportación, backend, stack, hosting y PWA/offline.
+## Fuera del MVP o pendiente de decisión
+- Buscador global, gestor de fichas, backend, cuentas, exportación, almacenamiento avanzado, PWA offline y herramientas para DM.
+- Selector de edición: mantener 2014 como base, con notas de 2024 cuando correspondan.
+- Diseño definitivo del test, recomendación de especie, fuentes externas y combinaciones narrativas.
 
-> No confundir el alcance funcional aprobado con decisiones técnicas o diseños aún pendientes.
+El alcance del MVP no equivale a validación final. La compilación y los resultados de pruebas se registran en `08-ux-and-user-flows.md`.

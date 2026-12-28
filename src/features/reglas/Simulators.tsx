@@ -171,7 +171,7 @@ export function WizardSimulator() {
             <span key={i} className={"size-6 rounded-md border-2 border-amber-800 " + (i < wizard.slots ? "bg-amber-800" : "bg-white")} />
           ))}
         </div>
-        <p className="text-sm">Concentración: {wizard.concentrating ? "Nube de niebla activa" : "ningún conjuro activo"}</p>
+        <p className="text-sm">Concentración: {wizard.concentrating ? "Nube de niebla activa" : "ninguna"}</p>
         <p className="text-sm text-stone-700">{wizard.message}</p>
         {!wizard.slots && <p className="text-sm font-medium">Sin espacios para conjuros de nivel 1. Todavía podés lanzar trucos.</p>}
       </div>

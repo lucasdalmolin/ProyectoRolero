@@ -1,3 +1,4 @@
+import { ToolPage } from "../../components/ui/ToolPage";
 import { StepProgress } from "../../components/ui/StepProgress";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -7,10 +8,7 @@ export function PartidaPage() {
   const [index, setIndex] = useState(0);
   const [perspective, setPerspective] = useState<"player" | "dm">("player");
   const scene = scenes[index];
-  return <div className="max-w-3xl">
-    <Link to="/" className="mb-6 inline-block text-amber-800 underline underline-offset-4">← Volver al inicio</Link>
-    <h1 className="mb-3 text-3xl font-bold">Cómo funciona una partida</h1>
-    <p className="mb-6 text-stone-600">Descubrí cómo los jugadores y el DM construyen una historia juntos. Observá una misma partida desde ambos lados de la mesa.</p>
+  return <ToolPage title="Cómo funciona una partida" description="Descubrí cómo los jugadores y el director de juego (DM) construyen una historia juntos. Observá una misma partida desde ambos lados de la mesa.">
     <section aria-labelledby="simulation-title" className="rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
       <h2 id="simulation-title" className="text-2xl font-semibold">Una misma partida, dos perspectivas</h2>
       <StepProgress current={index+1} total={scenes.length} label="Escena"/>
@@ -25,11 +23,11 @@ export function PartidaPage() {
       <div aria-live="polite" className="rounded-lg border border-stone-200 p-4"><p className="italic text-stone-700">{scene[perspective]}</p></div>
       
       <p className="my-4 rounded-lg bg-amber-50 p-4 text-amber-950">{scene.lesson}</p>
-      {index===2 && <Link className="mb-4 inline-block text-sm text-amber-800 underline" to="/herramientas/guia-de-dados">Conocé cómo funcionan las tiradas</Link>}
-      <div className="flex flex-wrap gap-2"><button type="button" disabled={index === 0} onClick={() => setIndex(i => i - 1)} className="rounded-lg border border-stone-300 px-4 py-3 disabled:opacity-40">Anterior</button><button type="button" onClick={() => setIndex(i => i === scenes.length - 1 ? 0 : i + 1)} className="flex-1 rounded-lg bg-amber-800 px-4 py-3 font-medium text-white">{index === scenes.length - 1 ? "Volver a empezar" : "Siguiente escena"}</button></div>
+      {index===2 && <Link className="mb-4 inline-block text-sm text-amber-800 underline" to="/herramientas/guia-de-dados#primera-tirada">Conocé cómo funcionan las tiradas</Link>}
+      <div className="flex flex-wrap gap-2"><button type="button" disabled={index === 0} onClick={() => setIndex(i => i - 1)} className="rounded-lg border border-stone-300 px-4 py-3 disabled:opacity-40">Anterior</button><button type="button" onClick={() => { if (index === scenes.length - 1) { setIndex(0); setPerspective("player"); } else setIndex(i => i + 1); }} className="flex-1 rounded-lg bg-amber-800 px-4 py-3 font-medium text-white">{index === scenes.length - 1 ? "Volver a empezar" : "Siguiente escena"}</button></div>
       {index === scenes.length - 1 && <p className="mt-5 border-t border-stone-200 pt-4 font-medium">El DM juega con vos, no contra vos. Lo importante es construir una historia juntos.</p>}
     </section>
     <section className="mt-8"><h2 className="mb-4 text-2xl font-semibold">Los momentos de una partida</h2><div className="grid gap-3">{sessionSections.map(section => <article key={section.title} className="rounded-xl border border-stone-200 bg-white p-4"><h3 className="mb-2 font-semibold">{section.title}</h3><p className="text-stone-700">{section.text}</p></article>)}</div></section>
     <p className="mt-6 text-sm text-stone-500">Contenido y ejemplos provisionales: se revisarán antes del lanzamiento.</p>
-  </div>;
+  </ToolPage>;
 }

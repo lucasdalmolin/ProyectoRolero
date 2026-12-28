@@ -1,5 +1,5 @@
 import { StepProgress } from "./StepProgress";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type AdventureChoice = { label: string; next: string; consequence: string };
 export type AdventureScene = { title: string; text: string; choices?: AdventureChoice[]; ending?: string };
@@ -7,6 +7,12 @@ export type Adventure = { title: string; intro: string; start: string; totalStep
 
 export function BranchingAdventure({ adventure }: { adventure: Adventure }) {
   const [history, setHistory] = useState<AdventureChoice[]>([]);
+  const sceneTitle = useRef<HTMLHeadingElement>(null);
+  const previousHistory = useRef(history);
+  useEffect(() => {
+    if (previousHistory.current !== history) sceneTitle.current?.focus();
+    previousHistory.current = history;
+  }, [history]);
   const scene = adventure.scenes[history.at(-1)?.next ?? adventure.start];
   return <section aria-labelledby="adventure-title" className="mt-10 rounded-xl border border-stone-200 bg-white p-5 sm:p-6">
     <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-amber-800">Miniaventura interactiva</p>
@@ -15,7 +21,7 @@ export function BranchingAdventure({ adventure }: { adventure: Adventure }) {
     <div aria-live="polite" className="space-y-3">
       {adventure.totalSteps ? <StepProgress current={history.length+1} total={adventure.totalSteps} label="Acto"/> : <p className="text-sm font-medium text-stone-500">{scene.ending ? "Final de la aventura" : `Decisión ${history.length + 1}`}</p>}
       {history.length > 0 && <p className="rounded-lg bg-stone-100 p-3 text-sm"><strong>Consecuencia:</strong> {history.at(-1)?.consequence}</p>}
-      <h3 className="text-xl font-semibold">{scene.title}</h3>
+      <h3 ref={sceneTitle} tabIndex={-1} className="text-xl font-semibold">{scene.title}</h3>
       <p className="leading-relaxed text-stone-700">{scene.text}</p>
       {scene.ending && <div className="rounded-lg bg-amber-50 p-4 text-amber-950 space-y-2"><p>{scene.ending}</p><p>En una partida real, el director de juego responde a tus ideas y construye la historia junto a vos.</p></div>}
     </div>

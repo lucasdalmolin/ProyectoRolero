@@ -7,9 +7,9 @@ El roadmap es incremental. Las etapas no equivalen a fechas comprometidas. El or
 | 1. Visión del producto | Identidad, público y principios | Completada |
 | 2. Inventario y alcance del MVP | Delimitar y aprobar las cinco funcionalidades | **Completada — punto de control 02** |
 | 3. UX y recorridos de usuario | Navegación, flujos de principiantes, estados y prototipos | **Completada para iniciar desarrollo; iterativa** |
-| 4. Dominio y contenido | Entidades, contenido, motor del test, ediciones y licencias | Pendiente |
-| 5. Arquitectura técnica | Módulos, persistencia, stack y despliegue | **En curso** |
-| 6. Diseño e implementación | Desarrollo incremental de las cinco herramientas | Pendiente |
+| 4. Dominio y contenido | Entidades, contenido, motor del test, ediciones y licencias | En curso — revisión definitiva pendiente |
+| 5. Arquitectura técnica | Módulos, persistencia, stack y despliegue | Base implementada — consolidación pendiente |
+| 6. Diseño e implementación | Desarrollo incremental de las cinco herramientas | En curso — cuatro herramientas implementadas; test pendiente |
 | 7. Validación y lanzamiento | Pruebas con principiantes, accesibilidad, revisión y publicación | Pendiente |
 
 ## Propuesta de incrementos de implementación (no aprobada como cronograma)
@@ -33,3 +33,8 @@ Un prototipo temprano del motor del test podría reducir riesgo sin alterar el a
 - Auditorías 01–04 implementadas en la rama de desarrollo.
 - Auditoría 05: nueve cambios aprobados el 15/12, implementados según `08-ux-and-user-flows.md`. Compilación local y comprobaciones a 360 px correctas; CI, despliegue y experiencia con principiantes pendientes.
 - Siguiente: auditoría 06 de coherencia general; identidad visual después. El Test Vocacional sigue al final y su diseño de preguntas/ponderaciones permanece separado.
+
+## 2026-12-28 — Auditoría 06 de coherencia general
+- Implementación de los ocho cambios de coherencia en la rama de desarrollo; versión 0.1.1. Ver detalle en `08-ux-and-user-flows.md` y criterios editoriales en `10-editorial-guide.md`.
+- Cierre de auditorías funcionales sujeto a validar esta iteración. Próxima etapa: revisión de contenidos, identidad visual, consolidación técnica y pruebas con principiantes; el Test Vocacional se mantiene en una línea paralela de diseño con integración al final.
+- Sin nueva funcionalidad independiente, buscador, selector de edición, recorrido obligatorio ni backend.

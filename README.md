@@ -1,13 +1,18 @@
 # Rolero
 
-**Una caja de herramientas para jugar rol.**
-
-Rolero es una plataforma web pensada para que personas que nunca jugaron rol puedan aprender, explorar herramientas y empezar a jugar sin tener que crear una cuenta.
+Rolero ayuda a personas que nunca jugaron rol de mesa a empezar a jugar, con guías breves y ejemplos interactivos. Acceso web gratuito, sin cuenta. Las reglas y ejemplos específicos usan D&D 5e (2014) como referencia.
 
 ## Estado
-Proyecto en etapa de definición. No se seleccionó stack ni se inició la implementación.
+Cuatro herramientas educativas implementadas en la rama de desarrollo: Introducción, Partida, Dados y Reglas. El Test Vocacional del Aventurero queda para una etapa posterior de integración. Consultá [el estado actual](docs/00-project-status.md) y [el roadmap](docs/04-roadmap.md).
+
+## Desarrollo
+- React, TypeScript, Vite y Tailwind CSS.
+- `npm ci`: instalar dependencias.
+- `npm run dev`: ejecutar localmente.
+- `npm run build`: compilar.
+- `npm run preview`: probar la compilación.
 
 ## Documentación
-La carpeta [`docs/`](docs/) registra visión, decisiones, alcance, roadmap y cuestiones pendientes. **GitHub será la fuente de verdad** una vez creado el repositorio; las copias usadas en ChatGPT deben mantenerse sincronizadas.
+La carpeta [docs/](docs/) registra visión, decisiones, alcance, roadmap y auditorías. GitHub es la fuente de verdad. La [guía editorial](docs/10-editorial-guide.md) define terminología y criterios educativos para las herramientas.
 
-Estados usados: **Aprobada**, **Propuesta**, **Pendiente**, **Descartada**. No confundir una propuesta con una decisión tomada.
+Estados usados: **Aprobada**, **Propuesta**, **Pendiente**, **Descartada**. No confundir una implementación con su validación final.

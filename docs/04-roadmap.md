@@ -38,3 +38,8 @@ Un prototipo temprano del motor del test podría reducir riesgo sin alterar el a
 - Implementación de los ocho cambios de coherencia en la rama de desarrollo; versión 0.1.1. Ver detalle en `08-ux-and-user-flows.md` y criterios editoriales en `10-editorial-guide.md`.
 - Cierre de auditorías funcionales sujeto a validar esta iteración. Próxima etapa: revisión de contenidos, identidad visual, consolidación técnica y pruebas con principiantes; el Test Vocacional se mantiene en una línea paralela de diseño con integración al final.
 - Sin nueva funcionalidad independiente, buscador, selector de edición, recorrido obligatorio ni backend.
+
+## 2026-12-28 — Inicio de identidad visual
+- Lucas elige diario de aventurero como dirección inicial; alternativa futura, fantasía editorial contemporánea. Preparación técnica y paleta provisional en rama independiente `feature/identidad-visual` (v0.1.2).
+- Tokens de Tailwind, fuentes locales, iconografía selectiva y créditos. La identidad definitiva la define el responsable con asistencia técnica; no se cierra el diseño de pantallas ni se retrasa el trabajo paralelo del Test Vocacional.
+- Guía de edición: `11-visual-foundation.md`. La revisión definitiva de contenidos se mantiene pendiente, no bloquea la experimentación visual.

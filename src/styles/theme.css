@@ -1,0 +1,32 @@
+/* Rolero — Diario del aventurero (paleta inicial, editable).
+   Cambiá acá los valores para experimentar con toda la aplicación.
+   Los nombres describen funciones, no un estilo concreto. */
+@theme {
+  --color-page: #f4eee3;
+  --color-surface: #fffbf3;
+  --color-surface-soft: #eee5d5;
+  --color-surface-hover: #e8decb;
+
+  --color-ink: #302d28;
+  --color-ink-soft: #493e32;
+  --color-muted: #6a5d4c;
+  --color-border: #d9c8a9;
+  --color-border-strong: #8e7c65;
+
+  --color-brand: #414c37;
+  --color-brand-hover: #303b29;
+  --color-brand-ink: #303b29;
+  --color-brand-soft: #e6eadb;
+  --color-brand-soft-hover: #dce3d0;
+  --color-on-brand: #fffdf6;
+
+  --color-accent: #7b583d;
+  --color-accent-soft: #f0e5d1;
+  --color-accent-border: #d6bb96;
+
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+  --font-heading: "Alegreya Variable", Georgia, serif;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}

@@ -1,7 +1,7 @@
 {
   "name": "rolero",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/alegreya": "^6.0.1",
+    "@fontsource-variable/source-sans-3": "^6.0.1",
+    "lucide-react": "^1.96.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router": "^7.9.0"

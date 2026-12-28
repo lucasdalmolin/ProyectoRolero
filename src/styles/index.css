@@ -1,3 +1,24 @@
 @import "tailwindcss";
-:root { font-family: system-ui, sans-serif; color: #292524; background: #faf8f4; }
-body { margin: 0; }
+@import "./theme.css";
+
+@layer base {
+  :root {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-page);
+    color-scheme: light;
+  }
+
+  body { margin: 0; }
+
+  /* El contenido principal recibe foco programático al navegar.
+     Los controles mantienen sus indicadores visibles de teclado. */
+  main[tabindex="-1"]:focus { outline: none; }
+
+  h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+  :where(a, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+}

@@ -13,6 +13,6 @@ Cuatro herramientas educativas implementadas en la rama de desarrollo: Introducc
 - `npm run preview`: probar la compilación.
 
 ## Documentación
-La carpeta [docs/](docs/) registra visión, decisiones, alcance, roadmap y auditorías. GitHub es la fuente de verdad. La [guía editorial](docs/10-editorial-guide.md) define terminología y criterios educativos para las herramientas.
+La carpeta [docs/](docs/) registra visión, decisiones, alcance, roadmap y auditorías. GitHub es la fuente de verdad. La [guía editorial](docs/10-editorial-guide.md) define terminología y criterios educativos. Consultá la [base de identidad visual](docs/11-visual-foundation.md) para modificar tema, fuentes e iconos.
 
 Estados usados: **Aprobada**, **Propuesta**, **Pendiente**, **Descartada**. No confundir una implementación con su validación final.

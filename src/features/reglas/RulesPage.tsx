@@ -11,9 +11,9 @@ const categories = [
   ["magia", "Magia y descansos"],
 ] as const;
 
-const panel = "space-y-4 rounded-xl border border-stone-200 bg-white p-4 sm:p-6";
+const panel = "space-y-4 rounded-xl border border-border bg-surface p-4 sm:p-6";
 const heading = "text-xl font-semibold";
-const accent = "font-medium text-amber-800 underline underline-offset-2";
+const accent = "font-medium text-brand underline underline-offset-2";
 
 export function RulesPage() {
   const { hash } = useLocation();
@@ -36,8 +36,8 @@ export function RulesPage() {
             aria-pressed={selected === key}
             aria-controls={key}
             onClick={() => navigate({ hash: "#" + key }, { state: { categorySelection: true } })}
-            className={"min-h-12 rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-800 " +
-              (selected === key ? "border-amber-800 bg-amber-50 text-amber-900" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50")}
+            className={"min-h-12 rounded-lg border px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand " +
+              (selected === key ? "border-brand bg-brand-soft text-brand-ink" : "border-border-strong bg-surface text-ink-soft hover:bg-surface-soft")}
           >
             {label}
           </button>
@@ -57,14 +57,14 @@ export function RulesPage() {
                 ["Especie: elfa", "Aporta rasgos como sus sentidos y su tamaño."],
                 ["Trasfondo: ermitaña", "Cuenta cómo vivía antes de aventurarse y aporta competencias."],
               ].map(([name, description]) => (
-                <div key={name} className="rounded-lg bg-white p-3">
+                <div key={name} className="rounded-lg bg-surface p-3">
                   <dt className="font-semibold">{name}</dt>
                   <dd className="mt-1">{description}</dd>
                 </div>
               ))}
             </dl>
             <p>Con cada nivel gana recursos o capacidades. Según la mesa, avanza por experiencia o hitos de la historia.</p>
-            <aside className="rounded-lg border-l-4 border-amber-700 bg-amber-50 p-3">
+            <aside className="rounded-lg border-l-4 border-brand bg-brand-soft p-3">
               <h3 className="font-semibold">Diferencia entre ediciones</h3>
               <p className="mt-1">En 2014, la subclase se elige en distintos niveles según la clase: el druida la elige en nivel 2. En 2024, las clases eligen su subclase en nivel 3. <a href="https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024" className={accent}>Más sobre los cambios de 2024</a>.</p>
             </aside>
@@ -80,7 +80,7 @@ export function RulesPage() {
           <div><dt className="font-semibold">Tirada de salvación</dt><dd>Intentás resistir o evitar un efecto, como un veneno. Por ejemplo, con una Clase de Dificultad (CD) de 13 y un modificador total de +3, un 10 en el dado de 20 caras (d20) alcanza para resistirlo.</dd></div>
           <div><dt className="font-semibold">Tirada de ataque</dt><dd>Intentás impactar a un objetivo, como atacar a un enemigo con una espada.</dd></div>
         </dl>
-        <p className="rounded-lg bg-stone-100 p-3">En una prueba o salvación, la Clase de Dificultad (CD) es el número que tenés que igualar o superar. En un ataque, comparás con la Clase de Armadura (CA); el daño se calcula aparte.</p>
+        <p className="rounded-lg bg-surface-soft p-3">En una prueba o salvación, la Clase de Dificultad (CD) es el número que tenés que igualar o superar. En un ataque, comparás con la Clase de Armadura (CA); el daño se calcula aparte.</p>
         <p>¿Querés aprender cómo se resuelven estas tiradas? Consultá la <Link to="/herramientas/guia-de-dados#primera-tirada" className={accent}>Guía de dados</Link>.</p>
       </section>
 
@@ -116,7 +116,7 @@ export function RulesPage() {
         </Accordion>
       </section>
 
-      <footer className="space-y-2 text-sm text-stone-600">
+      <footer className="space-y-2 text-sm text-muted">
         <p>Ejemplos simplificados de la edición 2014. Consultá con tu mesa qué edición y variantes usan.</p>
         <p>Traducción, adaptación y ejemplos propios.</p>
         <p>
